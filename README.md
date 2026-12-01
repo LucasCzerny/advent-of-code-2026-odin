@@ -12,7 +12,7 @@ partX_solution := partX(string(input))
 duration := time.tick_since(start)
 ```
 
-1000 times and averages the results.
+1000 times and averaged.
 
 The following hardware was used:
 
