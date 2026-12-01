@@ -29,9 +29,7 @@ Both parts run completely separately. They receive the same input, but the parse
 
 Just for fun, I will compare my solutions with the goated solutions at [https://github.com/maneatingape/advent-of-code-rust](https://github.com/maneatingape/advent-of-code-rust).
 
-Odin solutions are generated with `odin run day1 -o:speed -show-timings` to get both the runtimes and compile time.
-
-Rust solutions are generated with `cargo +nightly bench year2026::dayXX` and the compile time with `cargo clean; cargo build --release --timings`
+For this comparison, Odin solutions are generated with `odin run day1 -o:speed -show-timings` to get the runtimes and compile time. Rust solutions are benchmarked with `cargo +nightly bench year2026::dayXX` and the compile time with `cargo clean; cargo build --release --timings`.
 
 | Day   | Part | Odin Runtime | Rust Runtime | Odin Compile Time | Rust Compile Time |
 | -- | -- | -- | -- | -- | -- |
