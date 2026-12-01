@@ -1,7 +1,6 @@
 package day1
 
 import "core:log"
-import "core:time"
 
 part2 :: proc(input: string, allocator := context.allocator) -> int {
 	width := 0

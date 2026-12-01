@@ -31,9 +31,9 @@ main :: proc() {
 	}
 
 	when USE_SAMPLE_INPUT {
-		input, err := os.read_entire_file("day1/input/sample.txt", context.allocator)
+		input_u8, err := os.read_entire_file("day1/input/sample.txt", context.allocator)
 		log.ensuref(err == nil, "Failed to load the sample input (err: %v)", err)
-		defer delete(input)
+		defer delete(input_u8)
 	} else {
 		input_u8, err := os.read_entire_file("day1/input/input.txt", context.allocator)
 		log.ensuref(
@@ -55,8 +55,8 @@ main :: proc() {
 		part1(input)
 		total_duration += time.tick_since(start)
 	}
-
 	average_duration := total_duration / NUM_RUNS
+
 	mus := time.duration_microseconds(average_duration)
 	ms := time.duration_milliseconds(average_duration)
 	s := time.duration_seconds(average_duration)
@@ -71,8 +71,8 @@ main :: proc() {
 		part2(input)
 		total_duration += time.tick_since(start)
 	}
-
 	average_duration = total_duration / NUM_RUNS
+
 	mus = time.duration_microseconds(average_duration)
 	ms = time.duration_milliseconds(average_duration)
 	s = time.duration_seconds(average_duration)
