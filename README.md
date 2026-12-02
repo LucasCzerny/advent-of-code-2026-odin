@@ -35,7 +35,7 @@ For this comparison, Odin solutions are generated with `odin run dayX -o:speed -
 | -- | -- | -- | -- | -- | -- |
 | Day 1 | Part 1 | 4.600μs | 8.593μs | 1.509s | 13.72s |
 | Day 1 | Part 2 | 9.700μs | 8.593μs | | |
-| Day 2 | Part 1 | 1.800μs | 0.467μs | 1.417s | s |
+| Day 2 | Part 1 | 1.800μs | 0.467μs | 1.417s | 13.39s |
 | Day 2 | Part 2 | 1.500μs | 0.349μs | | |
 
 ## How to run
