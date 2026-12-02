@@ -24,16 +24,19 @@ Both parts run completely separately. They receive the same input, but the parse
 | -- | -- | -- | -- | -- |
 | [Day 1](https://adventofcode.com/2026/day/1) | [Part 1](day1/part1.odin) | 71.200μs | 4.600μs | 4.700μs |
 | [Day 1](https://adventofcode.com/2026/day/1) | [Part 2](day1/part2.odin) | 84.300μs | 9.700μs | 8.400μs |
-| [Day 1](https://adventofcode.com/2026/day/2) | [Part 1](day2/part1.odin) | 4.400μs | 1.800μs | 3.300μs |
+| [Day 2](https://adventofcode.com/2026/day/2) | [Part 1](day2/part1.odin) | 4.700μs | 1.800μs | 1.600μs |
+| [Day 2](https://adventofcode.com/2026/day/2) | [Part 1](day2/part1.odin) | 6.200μs | 1.500μs | 1.500μs |
 
 Just for fun, I will compare my solutions with the goated solutions at [https://github.com/maneatingape/advent-of-code-rust](https://github.com/maneatingape/advent-of-code-rust).
 
-For this comparison, Odin solutions are generated with `odin run day1 -o:speed -show-timings` to get the runtimes and compile time. Rust solutions are benchmarked with `cargo +nightly bench year2026::dayXX` and the compile time with `cargo clean; cargo build --release --timings`.
+For this comparison, Odin solutions are generated with `odin run dayX -o:speed -show-timings` to get the runtimes and compile time. Rust solutions are benchmarked with `cargo +nightly bench year2026::dayXX` and the compile time with `cargo clean; cargo build --release --timings`.
 
 | Day   | Part | Odin Runtime | Rust Runtime | Odin Compile Time | Rust Compile Time |
 | -- | -- | -- | -- | -- | -- |
 | Day 1 | Part 1 | 4.600μs | 8.593μs | 1.509s | 13.72s |
 | Day 1 | Part 2 | 9.700μs | 8.593μs | | |
+| Day 2 | Part 1 | 1.800μs | 0.467μs | 1.417s | s |
+| Day 2 | Part 2 | 1.500μs | 0.349μs | | |
 
 ## How to run
 
