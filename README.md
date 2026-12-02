@@ -25,7 +25,7 @@ Both parts run completely separately. They receive the same input, but the parse
 | [Day 1](https://adventofcode.com/2026/day/1) | [Part 1](day1/part1.odin) | 71.200μs | 4.600μs | 4.700μs |
 | [Day 1](https://adventofcode.com/2026/day/1) | [Part 2](day1/part2.odin) | 84.300μs | 9.700μs | 8.400μs |
 | [Day 2](https://adventofcode.com/2026/day/2) | [Part 1](day2/part1.odin) | 4.700μs | 1.800μs | 1.600μs |
-| [Day 2](https://adventofcode.com/2026/day/2) | [Part 1](day2/part1.odin) | 6.200μs | 1.500μs | 1.500μs |
+| [Day 2](https://adventofcode.com/2026/day/2) | [Part 2](day2/part2.odin) | 6.200μs | 1.500μs | 1.500μs |
 
 Just for fun, I will compare my solutions with the goated solutions at [https://github.com/maneatingape/advent-of-code-rust](https://github.com/maneatingape/advent-of-code-rust).
 
