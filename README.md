@@ -4,15 +4,13 @@
 
 A release build in Odin uses `-o:minimal` optimization by default, but all solutions are tested with `-o:speed` and `-o:aggressive` as well.
 
-The timing code basically just does this:
+The timing code is very simple, it basically just does this:
 
 ```odin
 start := time.tick_now()
 partX_solution := partX(string(input))
 duration := time.tick_since(start)
 ```
-
-1000 times and averaged.
 
 The following hardware was used:
 
@@ -24,8 +22,9 @@ Both parts run completely separately. They receive the same input, but the parse
 
 | Day | Part | `-o:minimal` | `-o:speed` | `-o:aggressive` |
 | -- | -- | -- | -- | -- |
-| [Day 1](https://adventofcode.com/2026/day/1) | [Part 1](day1/part1.odin) | 51.187μs | 4.336μs | 4.426μs |
-| [Day 1](https://adventofcode.com/2026/day/1) | [Part 2](day1/part2.odin) | 67.238μs | 8.838μs | 7.391μs |
+| [Day 1](https://adventofcode.com/2026/day/1) | [Part 1](day1/part1.odin) | 71.200μs | 4.600μs | 4.700μs |
+| [Day 1](https://adventofcode.com/2026/day/1) | [Part 2](day1/part2.odin) | 84.300μs | 9.700μs | 8.400μs |
+| [Day 1](https://adventofcode.com/2026/day/2) | [Part 1](day2/part1.odin) | 4.400μs | 1.800μs | 3.300μs |
 
 Just for fun, I will compare my solutions with the goated solutions at [https://github.com/maneatingape/advent-of-code-rust](https://github.com/maneatingape/advent-of-code-rust).
 
@@ -33,8 +32,8 @@ For this comparison, Odin solutions are generated with `odin run day1 -o:speed -
 
 | Day   | Part | Odin Runtime | Rust Runtime | Odin Compile Time | Rust Compile Time |
 | -- | -- | -- | -- | -- | -- |
-| Day 1 | Part 1 | 4.336μs | 8.593μs | 1.509s | 13.72s |
-| Day 1 | Part 2 | 8.838μs | 8.593μs | | |
+| Day 1 | Part 1 | 4.600μs | 8.593μs | 1.509s | 13.72s |
+| Day 1 | Part 2 | 9.700μs | 8.593μs | | |
 
 ## How to run
 

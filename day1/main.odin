@@ -5,7 +5,6 @@ import "core:mem"
 import "core:os"
 import "core:time"
 
-NUM_RUNS :: 1000
 USE_SAMPLE_INPUT :: #config(USE_SAMPLE_INPUT, false)
 
 main :: proc() {
@@ -46,35 +45,25 @@ main :: proc() {
 
 	input := string(input_u8)
 
+	start := time.tick_now()
 	part1_solution := part1(input)
+	duration := time.tick_since(start)
+
 	log.infof("Solution for part 1: %d", part1_solution)
 
-	total_duration: time.Duration
-	for _ in 0 ..< NUM_RUNS {
-		start := time.tick_now()
-		part1(input)
-		total_duration += time.tick_since(start)
-	}
-	average_duration := total_duration / NUM_RUNS
-
-	mus := time.duration_microseconds(average_duration)
-	ms := time.duration_milliseconds(average_duration)
-	s := time.duration_seconds(average_duration)
+	mus := time.duration_microseconds(duration)
+	ms := time.duration_milliseconds(duration)
+	s := time.duration_seconds(duration)
 	log.infof("Average runtime: %f microseconds = %f milliseconds = %f seconds", mus, ms, s)
 
-	part1_solution = part2(input)
-	log.infof("Solution for part 2: %d", part1_solution)
+	start = time.tick_now()
+	part2_solution := part2(input)
+	duration = time.tick_since(start)
 
-	total_duration = 0
-	for _ in 0 ..< NUM_RUNS {
-		start := time.tick_now()
-		part2(input)
-		total_duration += time.tick_since(start)
-	}
-	average_duration = total_duration / NUM_RUNS
+	log.infof("Solution for part 2: %d", part2_solution)
 
-	mus = time.duration_microseconds(average_duration)
-	ms = time.duration_milliseconds(average_duration)
-	s = time.duration_seconds(average_duration)
+	mus = time.duration_microseconds(duration)
+	ms = time.duration_milliseconds(duration)
+	s = time.duration_seconds(duration)
 	log.infof("Average runtime: %f microseconds = %f milliseconds = %f seconds", mus, ms, s)
 }
