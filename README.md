@@ -30,3 +30,10 @@ Running in debug mode enables a tracking allocator that detects memory leaks and
 ```bash
 odin run dayX -debug
 ```
+
+If you don't want to install odin just to run these solutions, run `download_local_odin.py`, which installs the latest odin version to `.odin`:
+
+```bash
+.odin/odin run dayX [-debug]
+.odin\odin.exe run dayX [-debug]
+```
