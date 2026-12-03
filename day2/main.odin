@@ -1,12 +1,8 @@
 package day2
 
 import "core:log"
-import "core:mem"
-import "core:os"
-import "core:strings"
-import "core:time"
 
-USE_SAMPLE_INPUT :: #config(USE_SAMPLE_INPUT, 0)
+import "../util"
 
 main :: proc() {
 	context.logger = log.create_console_logger(
@@ -15,67 +11,29 @@ main :: proc() {
 	)
 
 	when ODIN_DEBUG {
-		tracking_allocator: mem.Tracking_Allocator
-		mem.tracking_allocator_init(&tracking_allocator, context.allocator)
-		context.allocator = mem.tracking_allocator(&tracking_allocator)
-
-		defer {
-			for _, entry in tracking_allocator.allocation_map {
-				log.warnf("%v leaked %d bytes", entry.location, entry.size)
-			}
-
-			for entry in tracking_allocator.bad_free_array {
-				log.warnf("%v bad free on %v", entry.location, entry.memory)
-			}
-		}
+		context.allocator = util.setup_tracking_allocator()
+		defer util.print_tracking_allocator_results()
 	}
 
-	when USE_SAMPLE_INPUT != 0 {
-		builder := strings.builder_make()
-		defer strings.builder_destroy(&builder)
+	util.ensure_sample_is_correct(part1, "day2/input/sample1.txt", 11)
+	util.ensure_sample_is_correct(part1, "day2/input/sample2.txt", 30)
+	util.ensure_sample_is_correct(part1, "day2/input/sample3.txt", 35)
+	log.info("All sample tests for part 1 passed")
 
-		strings.write_string(&builder, "day2/input/sample")
-		strings.write_int(&builder, USE_SAMPLE_INPUT)
-		strings.write_string(&builder, ".txt")
+	util.ensure_sample_is_correct(part2, "day2/input/sample4.txt", 32)
+	util.ensure_sample_is_correct(part2, "day2/input/sample5.txt", 33)
+	util.ensure_sample_is_correct(part2, "day2/input/sample6.txt", 55)
+	util.ensure_sample_is_correct(part2, "day2/input/sample7.txt", 103)
+	log.info("All sample tests for part 2 passed")
 
-		input_u8, err := os.read_entire_file(strings.to_string(builder), context.allocator)
-		log.ensuref(
-			err == nil,
-			"Failed to load the sample input. USE_SAMPLE_INPUT must be either 1, 2 or 3 (err: %v)",
-			err,
-		)
-		defer delete(input_u8)
-	} else {
-		input_u8, err := os.read_entire_file("day2/input/input.txt", context.allocator)
-		log.ensuref(
-			err == nil,
-			"Failed to load the puzzle input (err: %v). Make sure to place your own input in day2/input/input.txt",
-			err,
-		)
-		defer delete(input_u8)
-	}
+	input := util.load_input("day2/input/input.txt", ensure_no_trailing_newline = true)
+	defer delete(input)
 
-	input := string(input_u8)
-
-	start := time.tick_now()
 	part1_solution := part1(input)
-	duration := time.tick_since(start)
-
 	log.infof("Solution for part 1: %d", part1_solution)
+	when !ODIN_DEBUG do util.time(part1, input)
 
-	mus := time.duration_microseconds(duration)
-	ms := time.duration_milliseconds(duration)
-	s := time.duration_seconds(duration)
-	log.infof("Average runtime: %f microseconds = %f milliseconds = %f seconds", mus, ms, s)
-
-	start = time.tick_now()
 	part2_solution := part2(input)
-	duration = time.tick_since(start)
-
 	log.infof("Solution for part 2: %d", part2_solution)
-
-	mus = time.duration_microseconds(duration)
-	ms = time.duration_milliseconds(duration)
-	s = time.duration_seconds(duration)
-	log.infof("Average runtime: %f microseconds = %f milliseconds = %f seconds", mus, ms, s)
+	when !ODIN_DEBUG do util.time(part2, input)
 }

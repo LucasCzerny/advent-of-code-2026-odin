@@ -7,9 +7,7 @@ part2 :: proc(input: string, allocator := context.allocator) -> int {
 	base := 1
 	for input[width] != '\n' {
 		// THANK YOU BILL GATE! WE ALL LOVE CLRF
-		when ODIN_DEBUG {
-			log.assert(input[width] != '\r', "Please use LF for the puzzle input (current: CLRF)")
-		}
+		log.assert(input[width] != '\r', "Please use LF for the puzzle input (current: CLRF)")
 
 		width += 1
 		base *= 10

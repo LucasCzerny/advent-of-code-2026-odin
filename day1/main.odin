@@ -1,11 +1,8 @@
 package day1
 
 import "core:log"
-import "core:mem"
-import "core:os"
-import "core:time"
 
-USE_SAMPLE_INPUT :: #config(USE_SAMPLE_INPUT, false)
+import "../util"
 
 main :: proc() {
 	context.logger = log.create_console_logger(
@@ -14,56 +11,24 @@ main :: proc() {
 	)
 
 	when ODIN_DEBUG {
-		tracking_allocator: mem.Tracking_Allocator
-		mem.tracking_allocator_init(&tracking_allocator, context.allocator)
-		context.allocator = mem.tracking_allocator(&tracking_allocator)
-
-		defer {
-			for _, entry in tracking_allocator.allocation_map {
-				log.warnf("%v leaked %d bytes", entry.location, entry.size)
-			}
-
-			for entry in tracking_allocator.bad_free_array {
-				log.warnf("%v bad free on %v", entry.location, entry.memory)
-			}
-		}
+		context.allocator = util.setup_tracking_allocator()
+		defer util.print_tracking_allocator_results()
 	}
 
-	when USE_SAMPLE_INPUT {
-		input_u8, err := os.read_entire_file("day1/input/sample.txt", context.allocator)
-		log.ensuref(err == nil, "Failed to load the sample input (err: %v)", err)
-		defer delete(input_u8)
-	} else {
-		input_u8, err := os.read_entire_file("day1/input/input.txt", context.allocator)
-		log.ensuref(
-			err == nil,
-			"Failed to load the puzzle input (err: %v). Make sure to place your own input in day1/input/input.txt",
-			err,
-		)
-		defer delete(input_u8)
-	}
+	util.ensure_sample_is_correct(part1, "day1/input/sample.txt", 186276)
+	log.info("All sample tests for part 1 passed")
 
-	input := string(input_u8)
+	util.ensure_sample_is_correct(part2, "day1/input/sample.txt", 193050)
+	log.info("All sample tests for part 2 passed")
 
-	start := time.tick_now()
+	input := util.load_input("day1/input/input.txt")
+	defer delete(input)
+
 	part1_solution := part1(input)
-	duration := time.tick_since(start)
-
 	log.infof("Solution for part 1: %d", part1_solution)
+	when !ODIN_DEBUG do util.time(part1, input)
 
-	mus := time.duration_microseconds(duration)
-	ms := time.duration_milliseconds(duration)
-	s := time.duration_seconds(duration)
-	log.infof("Average runtime: %f microseconds = %f milliseconds = %f seconds", mus, ms, s)
-
-	start = time.tick_now()
 	part2_solution := part2(input)
-	duration = time.tick_since(start)
-
 	log.infof("Solution for part 2: %d", part2_solution)
-
-	mus = time.duration_microseconds(duration)
-	ms = time.duration_milliseconds(duration)
-	s = time.duration_seconds(duration)
-	log.infof("Average runtime: %f microseconds = %f milliseconds = %f seconds", mus, ms, s)
+	when !ODIN_DEBUG do util.time(part2, input)
 }
