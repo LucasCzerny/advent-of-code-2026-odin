@@ -19,7 +19,7 @@ Note: Both parts run completely separately. They receive the same input, but the
 
 ## How to run
 
-Make sure to place your input in `dayX/input/input.txt`. Note that some solutions require that the file uses LF and there is no trailing newline.
+Make sure to place your input in `dayX/input/input.txt`.
 
 ```bash
 odin run dayX
