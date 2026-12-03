@@ -11,7 +11,7 @@ A release build in Odin uses `-o:minimal` optimization by default, but all solut
 | [Day 2](https://adventofcode.com/2026/day/2) | [Part 1](day2/part1.odin) | 4.700μs | 1.800μs | 1.600μs |
 | [Day 2](https://adventofcode.com/2026/day/2) | [Part 2](day2/part2.odin) | 6.200μs | 1.500μs | 1.500μs |
 | [Day 3](https://adventofcode.com/2026/day/3) | [Part 1](day3/part1.odin) | 664.833μs | 1.800μs | 157.384μs |
-| [Day 3](https://adventofcode.com/2026/day/3) | [Part 2](day3/part2.odin) | 54.628ms | 16.923ms | 16.215μs |
+| [Day 3](https://adventofcode.com/2026/day/3) | [Part 2](day3/part2.odin) | 54.628ms | 16.923ms | 16.215ms |
 
 Note: Both parts run completely separately. They receive the same input, but the parsed input from part 1 is not reused for part 2 (some puzzles run part 2 faster with a different data structure than the one part 1 uses).
 
