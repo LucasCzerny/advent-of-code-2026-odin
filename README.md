@@ -2,20 +2,29 @@
 
 ## Results
 
-A release build in Odin uses `-o:minimal` optimization by default, but all solutions are tested with `-o:speed` and `-o:aggressive` as well.
+All solutions are tested with `-o:speed`.
 
-| Day | Part | `-o:minimal` | `-o:speed` | `-o:aggressive` |
-| -- | -- | -- | -- | -- |
-| [Day 1](https://adventofcode.com/2026/day/1) | [Part 1](day1/part1.odin) | 71.200μs | 4.600μs | 4.700μs |
-| [Day 1](https://adventofcode.com/2026/day/1) | [Part 2](day1/part2.odin) | 84.300μs | 9.700μs | 8.400μs |
-| [Day 2](https://adventofcode.com/2026/day/2) | [Part 1](day2/part1.odin) | 4.700μs | 1.800μs | 1.600μs |
-| [Day 2](https://adventofcode.com/2026/day/2) | [Part 2](day2/part2.odin) | 6.200μs | 1.500μs | 1.500μs |
-| [Day 3](https://adventofcode.com/2026/day/3) | [Part 1](day3/part1.odin) | 664.833μs | 1.800μs | 157.384μs |
-| [Day 3](https://adventofcode.com/2026/day/3) | [Part 2](day3/part2.odin) | 54.628ms | 16.923ms | 16.215ms |
+| Day | Part 1 | Part 2 |
+| -- | -- | -- |
+| [Day 1](https://adventofcode.com/2026/day/1) | [4.917μs](day1/part1.odin) | [9.310μs](day1/part2.odin) |
+| [Day 2](https://adventofcode.com/2026/day/2) | [1.957μs](day2/part1.odin) | [1.623μs](day2/part2.odin) |
+| [Day 3](https://adventofcode.com/2026/day/3) | [157.696μs](day3/part1.odin) | [2.406ms](day3/part2.odin) |
+| [Day 4](https://adventofcode.com/2026/day/4) | [131.743μs](day4/part1.odin) | [124.303μs](day4/part2.odin) |
 
 Note: Both parts run completely separately. They receive the same input, but the parsed input from part 1 is not reused for part 2 (some puzzles run part 2 faster with a different data structure than the one part 1 uses).
 
-<sup>Note: we DO NOT talk about day 3</sup>
+Difference to [advent-of-code-rust](https://github.com/maneatingape/advent-of-code-rust) (using `rust time for part X = parse time + part X time`):
+
+| Day | Odin | Rust | Diff |
+|--|--|--|--|
+| Day 1 Part 1 | 4.917μs | 7.542μs | 🟡 -2.625μs |
+| Day 1 Part 2 | 9.310μs | 7.542μs | 🟡 +1.768μs |
+| Day 2 Part 1 | 1.957μs | 0.782μs | 🟡 +1.175μs |
+| Day 2 Part 2 | 1.623μs | 1.042μs | 🟡 +0.581μs |
+| Day 3 Part 1 | 157.696μs | 579.356μs | 🟢🟢 -421.660μs |
+| Day 3 Part 2 | 2.406ms | 579.356μs | 🔴🔴 +1.827ms |
+| Day 4 Part 1 | 131.743μs | 93.595μs | 🔴 +38.148μs |
+| Day 4 Part 2 | 124.303μs | 97.620μs | 🔴 +26.683μs |
 
 ## How to run
 

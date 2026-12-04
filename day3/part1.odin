@@ -3,15 +3,13 @@ package day3
 import "core:log"
 
 part1 :: proc(input: string) -> int {
-	n := len(input)
-
 	size := 0
 	for input[size] != '\n' {
 		size += 1
 	}
 
 	num_rects := 0
-	for i in 0 ..< n {
+	for i in 0 ..< len(input) {
 		log.assert(input[i] != '\r', "Please use LF for the puzzle input (current: CLRF)")
 		if !is_tree(i, input) do continue
 

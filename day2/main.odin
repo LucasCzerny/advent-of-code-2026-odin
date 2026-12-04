@@ -31,9 +31,9 @@ main :: proc() {
 
 	part1_solution := part1(input)
 	log.infof("Solution for part 1: %d", part1_solution)
-	when !ODIN_DEBUG do util.time(part1, input)
+	when !ODIN_DEBUG do util.bench(part1, input)
 
 	part2_solution := part2(input)
 	log.infof("Solution for part 2: %d", part2_solution)
-	when !ODIN_DEBUG do util.time(part2, input)
+	when !ODIN_DEBUG do util.bench(part2, input)
 }

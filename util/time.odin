@@ -3,7 +3,7 @@ package util
 import "core:log"
 import "core:time"
 
-time :: proc(solution_proc: $T, input: string, n := 1000) {
+bench :: proc(solution_proc: $T, input: string, n := 1000) {
 	// warmup
 	for _ in 0 ..< n {
 		solution_proc(input)
