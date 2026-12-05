@@ -12,8 +12,6 @@ All solutions are tested with `-o:speed`.
 | [Day 4](https://adventofcode.com/2026/day/4) | [131.743μs](day4/part1.odin) | [124.303μs](day4/part2.odin) |
 | [Day 5](https://adventofcode.com/2026/day/5) | [7.096μs](day5/part1.odin) | [363.605μs](day5/part2.odin) |
 
-Note: Both parts run completely separately. They receive the same input, but the parsed input from part 1 is not reused for part 2 (some puzzles run part 2 faster with a different data structure than the one part 1 uses).
-
 Difference to [advent-of-code-rust](https://github.com/manea#tingape/advent-of-code-rust) (using `rust time for part X = parse time + part X time`):
 
 | Day | Odin | Rust | Diff |
