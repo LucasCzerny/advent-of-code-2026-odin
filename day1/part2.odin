@@ -2,7 +2,7 @@ package day1
 
 import "core:log"
 
-part2 :: proc(input: string, allocator := context.allocator) -> int {
+part2 :: proc(input: string) -> int {
 	width := 0
 	base := 1
 	for input[width] != '\n' {
@@ -13,7 +13,7 @@ part2 :: proc(input: string, allocator := context.allocator) -> int {
 		base *= 10
 	}
 
-	counts := make([]u8, base, allocator)
+	counts := make([]u8, base)
 	defer delete(counts)
 
 	input_idx := 0

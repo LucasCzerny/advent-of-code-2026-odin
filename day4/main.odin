@@ -13,13 +13,10 @@ main :: proc() {
 	when ODIN_DEBUG {
 		context.allocator = util.setup_tracking_allocator()
 		defer util.print_tracking_allocator_results()
+
+		test_part1()
+		test_part2()
 	}
-
-	util.ensure_sample_is_correct(part1, "day4/input/sample1.txt", 16)
-	log.info("All sample tests for part 1 passed")
-
-	util.ensure_sample_is_correct(part2, "day4/input/sample2.txt", 16)
-	log.info("All sample tests for part 2 passed")
 
 	input := util.load_input("day4/input/input.txt", ensure_trailing_newline = true)
 	defer delete(input)
