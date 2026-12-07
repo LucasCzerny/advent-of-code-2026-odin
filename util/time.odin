@@ -4,12 +4,6 @@ import "core:log"
 import "core:time"
 
 bench :: proc(label: string, solution_proc: $T, input: string, n := 1000) {
-	// warmup
-	for _ in 0 ..< n {
-		solution_proc(input)
-	}
-
-	// real shit
 	total_duration: time.Duration
 	for _ in 0 ..< n {
 		start := time.tick_now()

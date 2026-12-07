@@ -11,6 +11,7 @@ All solutions are tested with `-o:speed`.
 | [Day 3](https://adventofcode.com/2026/day/3) | [157.696μs](day3/part1.odin) | [2.406ms](day3/part2.odin) |
 | [Day 4](https://adventofcode.com/2026/day/4) | [131.743μs](day4/part1.odin) | [124.303μs](day4/part2.odin) |
 | [Day 5](https://adventofcode.com/2026/day/5) | [7.096μs](day5/part1.odin) | [363.605μs](day5/part2.odin) |
+| [Day 6](https://adventofcode.com/2026/day/6) | [85.962μs](day6/part1.odin) | [94.731μs](day6/part2.odin) |
 
 Difference to [advent-of-code-rust](https://github.com/manea#tingape/advent-of-code-rust) (using `rust time for part X = parse time + part X time`):
 
@@ -25,7 +26,9 @@ Difference to [advent-of-code-rust](https://github.com/manea#tingape/advent-of-c
 | Day 4 Part 1 | 131.743μs | 93.595μs | 🔴 +38.148μs |
 | Day 4 Part 2 | 124.303μs | 97.620μs | 🔴 +26.683μs |
 | Day 5 Part 1 | 7.096μs | 36.380μs | 🟢🟢 -29.284μs |
-| Day 5 Part 2 | 363.605μs | 97.620μs | 🔴 +265,985 |
+| Day 5 Part 2 | 363.605μs | 97.620μs | 🔴🔴 +265,985μs |
+| Day 6 Part 1 | 85.962μs | 34.125μs | 🔴 +51.837μs |
+| Day 6 Part 2 | 94.731μs | 34.997μs | 🔴 +59.374μs |
 
 ## How to run
 
